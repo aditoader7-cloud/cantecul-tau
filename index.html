@@ -137,7 +137,7 @@
                 <span class="studio-box__brand" data-brand-name>Cântecul Tău</span>
               </div>
               <span class="studio-box__time">
-                <span id="player-current">0:00</span> / <span id="player-duration">0:36</span>
+                <span id="player-current">0:00</span> / <span id="player-duration">1:23</span>
               </span>
             </div>
 
@@ -356,18 +356,20 @@
     <div id="order-modal" class="order-modal" role="dialog" aria-modal="true" aria-labelledby="builder-title" hidden>
       <div class="order-modal__backdrop" data-close-modal></div>
       <div class="order-modal__dialog" id="comanda">
-        <button type="button" class="order-modal__close" id="btn-close-modal" aria-label="Închide formularul">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/>
-          </svg>
-          <span>Înapoi la site</span>
-        </button>
-
         <div class="builder-shell">
+          <div class="builder-top-bar">
+            <span class="builder-top-bar__brand" data-brand-name>Cântecul Tău</span>
+            <button type="button" class="order-modal__close" id="btn-close-modal" aria-label="Închide formularul">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/>
+              </svg>
+              <span>Închide</span>
+            </button>
+          </div>
           <div class="builder-header">
             <div>
               <h2 id="builder-title">Creează-ți melodia personalizată</h2>
-              <p>Durează ~2 minute. Ne spui povestea acum, iar prețul și plata apar abia la final.</p>
+              <p>Durează ~2 minute. Progresul tău se salvează automat, iar plata apare abia la final.</p>
             </div>
             <div class="builder-progress" aria-label="Progres formular">
               <span class="builder-progress__label" id="step-indicator">Pasul 1 din 4</span>
@@ -586,8 +588,6 @@
                 <a
                   id="stripe-pay-btn"
                   href="#"
-                  target="_blank"
-                  rel="noopener noreferrer"
                   class="btn btn--primary btn--lg btn--full"
                 >
                   <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -825,17 +825,16 @@
         </div>
       </div>
     </section>
-    <!-- Banner final CTA (card dark original, diferit de banda roșie full-width) -->
+    <!-- Banner final CTA (aerisit, fără timer suplimentar) -->
     <section class="cta-banner">
       <div class="container">
         <div class="cta-card">
           <div class="cta-card__copy">
             <div class="cta-card__timer">
-              <span class="pill pill--gold">Ofertă activă · 59 lei</span>
-              <span class="cta-card__countdown">Expiră în <strong data-countdown>04:00:00</strong></span>
+              <span class="pill pill--gold">Ofertă activă · 59 lei (redus de la 129 lei)</span>
             </div>
             <h2>Fă-i un cadou pe care îl va asculta și peste ani.</h2>
-            <p>Completezi povestea voastră în 2 minute și primești melodia completă pe WhatsApp și Email în <span data-delivery>2–4 minute</span>.</p>
+            <p>Completezi povestea voastră în 2 minute și primești melodia completă pe WhatsApp în <span data-delivery>2–4 minute</span> (09:00–23:00).</p>
           </div>
           <div class="cta-card__action">
             <a href="#comanda" class="btn btn--primary btn--lg">
@@ -903,10 +902,10 @@
         <div class="footer-col">
           <h3 class="footer-col__title">Informații legale</h3>
           <ul>
-            <li><a href="#intrebari">Informații legale</a></li>
-            <li><a href="#intrebari">Confidențialitate</a></li>
-            <li><a href="#intrebari">Termeni și condiții</a></li>
+            <li><a href="#" data-legal="terms">Termeni și condiții</a></li>
+            <li><a href="#" data-legal="privacy">Politica de confidențialitate</a></li>
             <li><a href="https://anpc.ro/" target="_blank" rel="noopener noreferrer">ANPC</a></li>
+            <li><a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer">SOL (Litigii online)</a></li>
           </ul>
         </div>
       </div>
@@ -928,16 +927,35 @@
     </div>
   </footer>
 
-  <!-- Sticky CTA bar pe mobil (esențial pentru traficul din TikTok) -->
+  <!-- Modal Informații Legale (Termeni / Confidențialitate) -->
+  <div id="legal-modal" class="order-modal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title" hidden>
+    <div class="order-modal__backdrop" data-close-legal></div>
+    <div class="order-modal__dialog legal-dialog">
+      <div class="builder-shell">
+        <div class="builder-top-bar">
+          <h2 id="legal-modal-title" class="legal-dialog__title">Termeni și condiții</h2>
+          <button type="button" class="order-modal__close" id="btn-close-legal" aria-label="Închide">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/>
+            </svg>
+            <span>Închide</span>
+          </button>
+        </div>
+        <div id="legal-modal-body" class="legal-dialog__body"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky CTA bar pe mobil (aerisită, fără timer în plus) -->
   <div class="mobile-sticky-bar" id="mobile-sticky-bar">
     <div class="mobile-sticky-bar__price">
       <div class="mobile-sticky-bar__nums">
         <span class="mobile-sticky-bar__old" data-old-price>129 lei</span>
         <strong data-price>59 lei</strong>
       </div>
-      <span>Expiră în <b data-countdown>04:00:00</b></span>
+      <span>Plată unică · Fără abonament</span>
     </div>
-    <a href="#comanda" class="btn btn--primary">Profită acum</a>
+    <a href="#comanda" class="btn btn--primary">Creează melodia</a>
   </div>
 
   <script src="config.js"></script>

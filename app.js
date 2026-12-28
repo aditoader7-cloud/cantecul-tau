@@ -514,21 +514,74 @@
   let currentStep = 1;
   const totalSteps = 4;
 
-  // Pre-selectează chip-urile implicite
+  const DRAFT_KEY = "cantecul_tau_order_draft";
+
+  function saveDraft() {
+    syncInputsToState();
+    try {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify({ step: currentStep, state: orderState }));
+    } catch {
+      // Ignoră
+    }
+  }
+
+  function loadDraft() {
+    try {
+      const raw = localStorage.getItem(DRAFT_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.state) {
+        Object.assign(orderState, parsed.state);
+        const setVal = (id, v) => {
+          const el = document.getElementById(id);
+          if (el && v) el.value = v;
+        };
+        setVal("recipient-name", orderState.recipientName);
+        setVal("story-memories", orderState.memories);
+        setVal("story-message", orderState.message);
+        setVal("customer-phone", orderState.phone);
+        setVal("customer-email", orderState.email);
+      }
+      if (parsed && parsed.step >= 1 && parsed.step <= totalSteps) {
+        currentStep = parsed.step;
+      }
+    } catch {
+      // Ignoră
+    }
+  }
+
+  loadDraft();
+
+  // Pre-selectează chip-urile (din draft sau implicite)
   document.querySelectorAll(".chip-grid").forEach((grid) => {
     const field = grid.dataset.field;
     const defaultVal = orderState[field];
     grid.querySelectorAll(".chip").forEach((chip) => {
-      if (chip.dataset.value === defaultVal) chip.classList.add("is-selected");
+      const selected = chip.dataset.value === defaultVal;
+      chip.classList.toggle("is-selected", selected);
+      chip.setAttribute("aria-pressed", selected ? "true" : "false");
       chip.addEventListener("click", () => {
-        grid.querySelectorAll(".chip").forEach((c) => c.classList.remove("is-selected"));
+        grid.querySelectorAll(".chip").forEach((c) => {
+          c.classList.remove("is-selected");
+          c.setAttribute("aria-pressed", "false");
+        });
         chip.classList.add("is-selected");
+        chip.setAttribute("aria-pressed", "true");
         orderState[field] = chip.dataset.value;
         hideError();
         updateLiveSummary();
+        saveDraft();
       });
     });
   });
+
+  ["recipient-name", "story-memories", "story-message", "customer-phone", "customer-email"].forEach((id) => {
+    document.getElementById(id)?.addEventListener("input", saveDraft);
+  });
+
+  if (currentStep > 1) {
+    goToStep(currentStep);
+  }
 
   function showError(msg) {
     if (!errorBox) return;
@@ -602,8 +655,9 @@
       return false;
     }
     if (step === 4) {
-      if (orderState.phone.length < 8) {
-        showError("Introdu un număr de WhatsApp valid pentru livrarea melodiei.");
+      const digitsOnly = orderState.phone.replace(/\D/g, "");
+      if (digitsOnly.length < 9 || digitsOnly.length > 15) {
+        showError("Introdu un număr de WhatsApp valid (ex. 07xx xxx xxx) pentru livrarea melodiei.");
         document.getElementById("customer-phone")?.focus();
         return false;
       }
@@ -672,16 +726,32 @@
     }
   }
 
+  let isSubmittingOrder = false;
+
   form?.addEventListener("submit", async (e) => {
     e.preventDefault();
-    if (!validateStep(4)) return;
+    if (isSubmittingOrder || !validateStep(4)) return;
+
+    isSubmittingOrder = true;
+    const originalSubmitHtml = btnSubmit ? btnSubmit.innerHTML : "";
+    if (btnSubmit) {
+      btnSubmit.disabled = true;
+      btnSubmit.textContent = "Se pregătește comanda...";
+    }
 
     const orderCode = generateOrderCode();
     await sendToFormspreeIfConfigured(orderCode);
 
-    // Salvează local ultima comandă în browser
+    isSubmittingOrder = false;
+    if (btnSubmit) {
+      btnSubmit.disabled = false;
+      btnSubmit.innerHTML = originalSubmitHtml;
+    }
+
+    // Salvează ultima comandă și curăță draft-ul
     try {
       localStorage.setItem("cantecul_tau_last_order", JSON.stringify({ orderCode, ...orderState }));
+      localStorage.removeItem(DRAFT_KEY);
     } catch {
       // Ignoră
     }
@@ -739,8 +809,72 @@
   closeModalBtn?.addEventListener("click", closeOrderModal);
   orderModal?.querySelector("[data-close-modal]")?.addEventListener("click", closeOrderModal);
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && orderModal && !orderModal.hidden) {
-      closeOrderModal();
+    if (e.key === "Escape") {
+      if (orderModal && !orderModal.hidden) closeOrderModal();
+      if (legalModal && !legalModal.hidden) closeLegalModal();
     }
   });
+
+  // 5. Modal Termeni și Condiții / Politica de Confidențialitate (GDPR)
+  const legalModal = document.getElementById("legal-modal");
+  const legalTitle = document.getElementById("legal-modal-title");
+  const legalBody = document.getElementById("legal-modal-body");
+  const closeLegalBtn = document.getElementById("btn-close-legal");
+
+  const legalDocs = {
+    terms: {
+      title: "Termeni și condiții",
+      html: `
+        <p>Prin plasarea unei comenzi pe <strong>${cfg.brandName}</strong>, ești de acord cu termenii de mai jos privind crearea și livrarea melodiilor personalizate.</p>
+        <h3>1. Produsul și livrarea</h3>
+        <p>Fiecare comandă constă într-o melodie digitală personalizată (format MP3, 2–3 minute) și versurile aferente, create pe baza detaliilor furnizate în formular. Livrarea se face digital pe WhatsApp (și opțional pe email) în <strong>${cfg.deliveryWindow}</strong> în intervalul <strong>09:00–23:00</strong>; comenzile plasate noaptea sunt livrate dimineața la prima oră.</p>
+        <h3>2. Preț și plată</h3>
+        <p>Prețul este afișat transparent în lei (${priceText} — plată unică, fără abonament recurent). Plata se procesează securizat online prin Stripe (Visa, Mastercard, Apple Pay, Google Pay).</p>
+        <h3>3. Revizii și conținut digital</h3>
+        <p>Fiecare comandă include <strong>1 ajustare gratuită</strong> la versuri sau pronunție. Întrucât melodia este un produs digital creat la comandă conform specificațiilor tale, după începerea procesului de creare și livrare produsul nu poate fi returnat, conform OUG 34/2014 art. 16 lit. c) și m).</p>
+        <h3>4. Contact</h3>
+        <p>Pentru suport sau solicitări de ajustare ne poți scrie oricând la <strong>${cfg.contactEmail}</strong> sau pe WhatsApp.</p>
+      `,
+    },
+    privacy: {
+      title: "Politica de confidențialitate (GDPR)",
+      html: `
+        <p><strong>${cfg.brandName}</strong> respectă confidențialitatea datelor tale personale conform Regulamentului (UE) 2016/679 (GDPR).</p>
+        <h3>1. Ce date colectăm</h3>
+        <p>Colectăm doar datele pe care le introduci voluntar în formularul de comandă: numele persoanei căreia îi dedici melodia, detaliile/amintirile dorite în versuri, numărul tău de WhatsApp și, opțional, adresa de email.</p>
+        <h3>2. Cum folosim aceste date</h3>
+        <p>Folosim datele strict pentru a compune melodia personalizată, a ți-o livra pe WhatsApp/email și a gestiona eventuala ajustare gratuită. Nu vindem și nu transmitem datele tale către terți în scopuri de marketing.</p>
+        <h3>3. Plăți securizate</h3>
+        <p>Datele cardului tău bancar sunt procesate exclusiv de <strong>Stripe</strong>; site-ul nostru nu vede și nu stochează date de card.</p>
+        <h3>4. Drepturile tale</h3>
+        <p>Poți solicita oricând ștergerea datelor tale trimițând un email la <strong>${cfg.contactEmail}</strong>.</p>
+      `,
+    },
+  };
+
+  function openLegalModal(type) {
+    const doc = legalDocs[type];
+    if (!legalModal || !doc) return;
+    if (legalTitle) legalTitle.textContent = doc.title;
+    if (legalBody) legalBody.innerHTML = doc.html;
+    legalModal.hidden = false;
+    document.body.classList.add("modal-open");
+    legalModal.scrollTop = 0;
+  }
+
+  function closeLegalModal() {
+    if (!legalModal) return;
+    legalModal.hidden = true;
+    document.body.classList.remove("modal-open");
+  }
+
+  document.querySelectorAll("[data-legal]").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      openLegalModal(link.dataset.legal);
+    });
+  });
+
+  closeLegalBtn?.addEventListener("click", closeLegalModal);
+  legalModal?.querySelector("[data-close-legal]")?.addEventListener("click", closeLegalModal);
 })();
