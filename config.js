@@ -24,7 +24,7 @@ window.SITE_CONFIG = {
   // 1. STRIPE PAYMENT LINK
   // Creează un Payment Link în Stripe Dashboard (ex: https://buy.stripe.com/xxxxxxxx)
   // și pune-l mai jos. Site-ul va atașa automat codul comenzii și emailul clientului.
-  stripePaymentLink: "https://buy.stripe.com/INLOCUIESTE_CU_LINKUL_TAU",
+  stripePaymentLink: "https://buy.stripe.com/aFa00i8mc09h13zfqg3Nm00",
 
   // 2. WHATSAPP (pentru confirmare și trimitere rapidă a comenzii)
   // Format internațional fără "+" și fără spații (ex: "40712345678")
