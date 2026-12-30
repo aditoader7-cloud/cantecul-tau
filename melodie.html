@@ -4,66 +4,187 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Melodia ta personalizată — Cântecul Tău</title>
+  <meta name="description" content="Ascultă, descarcă și trimite melodia personalizată compusă special pentru cineva drag — Cântecul Tău." />
   <link rel="icon" type="image/png" href="images/logo-profil.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
   <style>
     body { padding-bottom: 0; min-height: 100vh; display: flex; flex-direction: column; }
-    .gift-main { flex: 1; padding: 48px 0 72px; }
+    .gift-main { flex: 1; padding: 36px 0 72px; }
     .gift-card {
       width: min(680px, 100%);
       margin-inline: auto;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 32px 24px;
+      padding: 28px 20px;
       box-shadow: var(--shadow-soft);
     }
     .gift-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 13px;
+      padding: 6px 14px;
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent-hover);
       font-size: 12.5px;
       font-weight: 700;
+      letter-spacing: 0.02em;
       margin-bottom: 14px;
     }
-    .gift-title { font-size: clamp(1.8rem, 4vw, 2.5rem); margin-bottom: 8px; }
-    .gift-sub { color: var(--ink-muted); font-size: 15.5px; margin-bottom: 24px; }
-    .gift-player-box {
-      background: var(--surface-dark);
+    .gift-kicker {
+      font-family: "Caveat", cursive;
+      font-size: 24px;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .gift-title {
+      font-size: clamp(1.85rem, 5vw, 2.6rem);
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+    .gift-sub {
+      color: var(--ink-muted);
+      font-size: 15.5px;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    /* Studio Player Box */
+    .gift-player {
+      background: linear-gradient(145deg, #211b17 0%, #16110e 100%);
       color: var(--ink-on-dark);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: var(--radius-md);
-      padding: 22px;
-      margin-bottom: 22px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 18px 40px rgba(28, 23, 20, 0.16);
     }
-    .gift-player-box audio {
-      width: 100%;
-      margin-top: 14px;
+    .gift-player__top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .gift-player__art {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 30% 30%, #d44a40, #7a1c16);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(184, 51, 42, 0.35);
+    }
+    .gift-player__art svg { width: 28px; height: 28px; }
+    .gift-player__info { min-width: 0; flex: 1; }
+    .gift-player__eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #d4a359;
+      margin-bottom: 3px;
+    }
+    .gift-player__name {
+      font-family: "Fraunces", serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: #faf7f2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .gift-player__controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .gift-play-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, background 0.15s ease;
+      box-shadow: 0 8px 20px rgba(184, 51, 42, 0.4);
+    }
+    .gift-play-btn:hover { background: var(--accent-hover); transform: scale(1.04); }
+    .gift-play-btn svg { width: 20px; height: 20px; }
+    .gift-play-btn .icon-pause { display: none; }
+    .gift-play-btn[aria-pressed="true"] .icon-play { display: none; }
+    .gift-play-btn[aria-pressed="true"] .icon-pause { display: block; }
+
+    .gift-progress-wrap { flex: 1; min-width: 0; }
+    .gift-progress-bar {
+      position: relative;
+      height: 8px;
       border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      cursor: pointer;
+      overflow: hidden;
+      margin-bottom: 7px;
     }
+    .gift-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #b8332a, #e2aa53);
+      transition: width 0.1s linear;
+    }
+    .gift-times {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: rgba(250, 247, 242, 0.65);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Actions */
     .gift-actions {
       display: grid;
       gap: 12px;
-      margin-bottom: 26px;
+      margin-bottom: 18px;
     }
-    .gift-lyrics {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 20px;
-      white-space: pre-wrap;
-      font-size: 15px;
-      line-height: 1.75;
-      color: var(--ink);
+    .gift-wa-btn {
+      background: #1f8a4c;
+      color: #fff;
+      border-color: #1f8a4c;
+    }
+    .gift-wa-btn:hover { background: #19733f; border-color: #19733f; color: #fff; }
+
+    .gift-copy-row {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .gift-copy-btn {
+      background: transparent;
+      border: 0;
+      color: var(--ink-muted);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      padding: 6px 10px;
+    }
+    .gift-copy-btn:hover { color: var(--accent); }
+
+    /* Lyrics */
+    .gift-lyrics-wrap {
+      border-top: 1px solid var(--border);
+      padding-top: 22px;
     }
     .gift-lyrics__label {
       display: block;
@@ -74,29 +195,88 @@
       color: var(--ink-muted);
       margin-bottom: 12px;
     }
+    .gift-lyrics {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      white-space: pre-wrap;
+      font-size: 15px;
+      line-height: 1.78;
+      color: var(--ink);
+    }
+
+    /* Loading state */
+    .gift-center { text-align: center; padding: 24px 8px; }
     .spinner {
-      width: 44px;
-      height: 44px;
+      width: 48px;
+      height: 48px;
       border: 3.5px solid var(--border);
       border-top-color: var(--accent);
       border-radius: 50%;
-      animation: spin 0.9s linear infinite;
-      margin: 0 auto 18px;
+      animation: spin 0.85s linear infinite;
+      margin: 0 auto 20px;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
-    .gift-center { text-align: center; padding: 24px 8px; }
+
+    .gen-bar {
+      width: min(420px, 100%);
+      height: 8px;
+      margin: 0 auto 22px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+    .gen-bar__fill {
+      height: 100%;
+      width: 18%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), #d4a359);
+      transition: width 0.6s ease;
+    }
+
     .gift-steps {
       list-style: none;
       padding: 0;
-      margin: 20px auto 0;
-      max-width: 340px;
+      margin: 0 auto;
+      max-width: 360px;
       text-align: left;
       display: grid;
       gap: 10px;
-      font-size: 14px;
+      font-size: 14.5px;
       color: var(--ink-muted);
     }
+    .gift-steps li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .gift-steps li.is-done {
+      color: #1f6d42;
+      border-color: rgba(31, 109, 66, 0.25);
+      background: rgba(31, 109, 66, 0.06);
+      font-weight: 600;
+    }
+    .gift-steps li.is-active {
+      color: var(--ink);
+      border-color: rgba(184, 51, 42, 0.35);
+      font-weight: 600;
+    }
+
+    .gift-footer-note {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
     @media (min-width: 640px) {
+      .gift-main { padding: 52px 0 84px; }
       .gift-card { padding: 40px 38px; }
       .gift-actions { grid-template-columns: 1fr 1fr; }
     }
@@ -117,7 +297,7 @@
         </span>
         <span class="brand__wordmark">Cântecul Tău</span>
       </a>
-      <a href="/" class="btn btn--ghost btn--sm">Înapoi la site</a>
+      <a href="/" class="btn btn--ghost btn--sm">Creează o melodie</a>
     </div>
   </header>
 
@@ -126,45 +306,82 @@
       <!-- Stare încărcare / generare -->
       <div id="state-loading" class="gift-card gift-center">
         <div class="spinner" aria-hidden="true"></div>
-        <h1 class="gift-title">Compunem melodia ta personalizată…</h1>
-        <p class="gift-sub">
-          Plata a fost confirmată! Scriem versurile în română și producem piesa la calitate de studio. Durează de obicei <strong>30–60 de secunde</strong> — te rugăm să nu închizi această pagină.
+        <h1 class="gift-title" id="loading-title">Compunem melodia ta personalizată…</h1>
+        <p class="gift-sub" id="loading-sub">
+          Plata a fost confirmată! Scriem versurile în română și producem piesa la calitate de studio. Durează <strong>40–70 de secunde</strong> — te rugăm să păstrezi această pagină deschisă.
         </p>
+        <div class="gen-bar" aria-hidden="true">
+          <div class="gen-bar__fill" id="gen-bar-fill"></div>
+        </div>
         <ul class="gift-steps">
-          <li>✓ Plată confirmată securizat prin Stripe</li>
-          <li>♪ Generăm versurile și vocea în limba română</li>
-          <li>★ Pregătim link-ul tău privat de cadou + MP3</li>
+          <li id="step-paid" class="is-done">✓ Plată confirmată securizat prin Stripe</li>
+          <li id="step-lyrics" class="is-active">♪ Scriem versurile personalizate în limba română</li>
+          <li id="step-audio">♫ Înregistrăm vocea și instrumentalul de studio</li>
+          <li id="step-save">★ Pregătim link-ul tău privat de cadou + MP3</li>
         </ul>
       </div>
 
       <!-- Stare melodie gata -->
       <div id="state-ready" class="gift-card" hidden>
         <span class="gift-badge" id="gift-code-badge">Cadou personalizat</span>
+        <p class="gift-kicker" id="gift-kicker">Compusă special pentru un moment unic</p>
         <h1 class="gift-title" id="gift-title">O melodie pentru tine</h1>
         <p class="gift-sub" id="gift-meta"></p>
 
-        <div class="gift-player-box">
-          <strong id="gift-track-name">Melodia ta personalizată</strong>
-          <audio id="gift-audio" controls preload="metadata"></audio>
+        <div class="gift-player">
+          <div class="gift-player__top">
+            <div class="gift-player__art" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M9 18V6l11-2v12" stroke="#FAF7F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="6.5" cy="18" r="2.5" fill="#FAF7F2"/>
+                <circle cx="17.5" cy="16" r="2.5" fill="#FAF7F2"/>
+              </svg>
+            </div>
+            <div class="gift-player__info">
+              <div class="gift-player__eyebrow">Studio Master · MP3</div>
+              <div class="gift-player__name" id="gift-track-name">Melodia ta personalizată</div>
+            </div>
+          </div>
+
+          <div class="gift-player__controls">
+            <button type="button" id="gift-play-btn" class="gift-play-btn" aria-label="Redă sau pune pauză" aria-pressed="false">
+              <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+              <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z"/></svg>
+            </button>
+            <div class="gift-progress-wrap">
+              <div id="gift-progress-bar" class="gift-progress-bar" role="slider" aria-label="Derulare melodie" tabindex="0">
+                <div id="gift-progress-fill" class="gift-progress-fill"></div>
+              </div>
+              <div class="gift-times">
+                <span id="gift-time-current">0:00</span>
+                <span id="gift-time-total">0:00</span>
+              </div>
+            </div>
+          </div>
+          <audio id="gift-audio" preload="metadata" crossorigin="anonymous"></audio>
         </div>
 
         <div class="gift-actions">
           <a id="btn-download" href="#" download class="btn btn--primary btn--lg">Descarcă MP3</a>
-          <a id="btn-share-wa" href="#" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--lg">
+          <a id="btn-share-wa" href="#" target="_blank" rel="noopener noreferrer" class="btn btn--lg gift-wa-btn">
             Trimite cadoul pe WhatsApp
           </a>
         </div>
 
-        <div style="text-align:center; margin-bottom: 24px;">
-          <button type="button" id="btn-copy-link" class="link-btn" style="color: var(--accent);">
+        <div class="gift-copy-row">
+          <button type="button" id="btn-copy-link" class="gift-copy-btn">
             Copiază link-ul acestei pagini de cadou
           </button>
         </div>
 
-        <div id="gift-lyrics-wrap" hidden>
+        <div id="gift-lyrics-wrap" class="gift-lyrics-wrap" hidden>
           <span class="gift-lyrics__label">Versurile melodiei</span>
           <div id="gift-lyrics" class="gift-lyrics"></div>
         </div>
+
+        <p class="gift-footer-note">
+          Acest link este privat și rămâne activ permanent — îl poți salva sau trimite oricând.
+        </p>
       </div>
 
       <!-- Stare eroare -->
@@ -187,11 +404,30 @@
       const params = new URLSearchParams(window.location.search);
       const sessionId = params.get("session_id");
       const orderId = params.get("id");
+      const isDemo = params.get("demo") === "1";
 
       const elLoading = document.getElementById("state-loading");
       const elReady = document.getElementById("state-ready");
       const elError = document.getElementById("state-error");
       const elErrMsg = document.getElementById("error-msg");
+      const elBarFill = document.getElementById("gen-bar-fill");
+      const stepLyrics = document.getElementById("step-lyrics");
+      const stepAudio = document.getElementById("step-audio");
+      const stepSave = document.getElementById("step-save");
+
+      const audio = document.getElementById("gift-audio");
+      const playBtn = document.getElementById("gift-play-btn");
+      const progressBar = document.getElementById("gift-progress-bar");
+      const progressFill = document.getElementById("gift-progress-fill");
+      const timeCur = document.getElementById("gift-time-current");
+      const timeTot = document.getElementById("gift-time-total");
+
+      function fmtTime(sec) {
+        if (!Number.isFinite(sec) || sec < 0) return "0:00";
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${m}:${String(s).padStart(2, "0")}`;
+      }
 
       function show(panel) {
         elLoading.hidden = panel !== "loading";
@@ -199,21 +435,91 @@
         elError.hidden = panel !== "error";
       }
 
-      function renderSong(order) {
-        document.getElementById("gift-code-badge").textContent = `Cadou personalizat · #${order.orderCode}`;
-        document.getElementById("gift-title").textContent = `O melodie pentru ${order.recipientName}`;
-        document.getElementById("gift-meta").textContent = [order.occasion, order.genre, order.mood].filter(Boolean).join(" · ");
-        document.getElementById("gift-track-name").textContent = `O melodie pentru ${order.recipientName} — Cântecul Tău`;
+      function updateProgressUI(stage, pollCount) {
+        const s = String(stage || "").toUpperCase();
+        if (s === "FINALIZING") {
+          elBarFill.style.width = "92%";
+          stepLyrics.className = "is-done";
+          stepAudio.className = "is-done";
+          stepSave.className = "is-active";
+        } else if (s === "TEXT_SUCCESS" || s === "FIRST_SUCCESS" || pollCount >= 4) {
+          elBarFill.style.width = `${Math.min(86, 55 + pollCount * 3)}%`;
+          stepLyrics.className = "is-done";
+          stepAudio.className = "is-active";
+          stepSave.className = "";
+        } else {
+          elBarFill.style.width = `${Math.min(50, 20 + pollCount * 8)}%`;
+          stepLyrics.className = "is-active";
+          stepAudio.className = "";
+          stepSave.className = "";
+        }
+      }
 
-        const audio = document.getElementById("gift-audio");
+      // Custom Studio Audio Player wiring
+      playBtn.addEventListener("click", () => {
+        if (audio.paused) {
+          audio.play().catch(() => {});
+        } else {
+          audio.pause();
+        }
+      });
+      audio.addEventListener("play", () => playBtn.setAttribute("aria-pressed", "true"));
+      audio.addEventListener("pause", () => playBtn.setAttribute("aria-pressed", "false"));
+      audio.addEventListener("ended", () => playBtn.setAttribute("aria-pressed", "false"));
+      audio.addEventListener("loadedmetadata", () => {
+        timeTot.textContent = fmtTime(audio.duration);
+      });
+      audio.addEventListener("timeupdate", () => {
+        timeCur.textContent = fmtTime(audio.currentTime);
+        if (audio.duration > 0) {
+          progressFill.style.width = `${(audio.currentTime / audio.duration) * 100}%`;
+        }
+      });
+      progressBar.addEventListener("click", (e) => {
+        if (!audio.duration) return;
+        const rect = progressBar.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        audio.currentTime = ratio * audio.duration;
+      });
+
+      function renderSong(order) {
+        const cleanName = order.recipientName || "tine";
+        document.title = `O melodie pentru ${cleanName} — Cântecul Tău`;
+        document.getElementById("gift-code-badge").textContent = `Cadou personalizat · #${order.orderCode}`;
+        document.getElementById("gift-title").textContent = `O melodie pentru ${cleanName}`;
+        document.getElementById("gift-meta").textContent = [order.occasion, order.genre, order.mood].filter(Boolean).join(" · ");
+        document.getElementById("gift-track-name").textContent = `O melodie pentru ${cleanName} — Cântecul Tău`;
+
         audio.src = order.audioUrl;
 
+        const fileName = `Melodie-${cleanName.replace(/[^a-zA-Z0-9ăâîșțĂÂÎȘȚ-]+/g, "-")}.mp3`;
         const dl = document.getElementById("btn-download");
         dl.href = order.audioUrl;
-        dl.setAttribute("download", `Melodie-${order.recipientName.replace(/\s+/g, "-")}.mp3`);
+        dl.setAttribute("download", fileName);
+        dl.onclick = async (e) => {
+          e.preventDefault();
+          const prevText = dl.textContent;
+          dl.textContent = "Se descarcă MP3…";
+          try {
+            const resp = await fetch(order.audioUrl);
+            const blob = await resp.blob();
+            const objUrl = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = objUrl;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(objUrl), 5000);
+          } catch {
+            window.open(order.audioUrl, "_blank", "noopener");
+          } finally {
+            dl.textContent = prevText;
+          }
+        };
 
         const shareUrl = order.giftUrl || `${window.location.origin}/melodie.html?id=${encodeURIComponent(order.orderCode)}`;
-        if (window.history && order.orderCode) {
+        if (!isDemo && window.history && order.orderCode) {
           window.history.replaceState({}, "", `/melodie.html?id=${encodeURIComponent(order.orderCode)}`);
         }
 
@@ -235,38 +541,74 @@
           document.getElementById("gift-lyrics-wrap").hidden = false;
         }
 
-        try { localStorage.removeItem("cantecul_tau_order_draft"); } catch {}
+        if (!isDemo) {
+          try { localStorage.removeItem("cantecul_tau_order_draft"); } catch {}
+        }
         show("ready");
       }
 
-      async function run() {
+      async function pollUntilReady() {
         show("loading");
+        let pollCount = 0;
+
         try {
-          let res;
-          if (sessionId) {
-            res = await fetch("/api/generate-song", {
+          if (isDemo) {
+            renderSong({
+              orderCode: "CT-DEMO01",
+              recipientName: "Elena",
+              occasion: "Aniversare",
+              genre: "Pop Acoustic",
+              mood: "Romantică",
+              audioUrl: "audio/dragoste.mp3",
+              giftUrl: `${window.location.origin}/melodie.html?demo=1`,
+              lyrics: "[Strofa 1]\nSub cerul cald de vară te-am zărit prima oară,\nȘi timpul s-a oprit într-o clipă ușoară.\nCu zâmbetul tău cald ai schimbat tot ce știam,\nElena, ești povestea pe care o visam.\n\n[Refren]\nO melodie pentru Elena, din inimă cântată,\nPentru fiecare zâmbet și clipă neuitată.\nOricât ar trece anii, rămâi acasă pentru mine,\nToate cântecele mele vorbesc doar despre tine.",
+            });
+            return;
+          }
+
+          if (orderId && !sessionId) {
+            const res = await fetch(`/api/order?id=${encodeURIComponent(orderId)}`);
+            const data = await res.json();
+            if (!res.ok || !data.audioUrl) {
+              throw new Error(data.error || "Melodia nu a fost găsită încă.");
+            }
+            renderSong(data);
+            return;
+          }
+
+          if (!sessionId) {
+            throw new Error("Nu există un cod de melodie în link.");
+          }
+
+          while (pollCount < 60) {
+            const res = await fetch("/api/generate-song", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ session_id: sessionId }),
             });
-          } else if (orderId) {
-            res = await fetch(`/api/order?id=${encodeURIComponent(orderId)}`);
-          } else {
-            throw new Error("Nu există un cod de melodie în link.");
+            const data = await res.json();
+            if (!res.ok) {
+              throw new Error(data.error || "Nu am putut genera melodia încă.");
+            }
+            if (data.status === "ready" && data.audioUrl) {
+              elBarFill.style.width = "100%";
+              renderSong(data);
+              return;
+            }
+            pollCount++;
+            updateProgressUI(data.stage, pollCount);
+            await new Promise((r) => setTimeout(r, 4000));
           }
-          const data = await res.json();
-          if (!res.ok || !data.audioUrl) {
-            throw new Error(data.error || "Nu am putut genera melodia încă.");
-          }
-          renderSong(data);
+
+          throw new Error("Generarea durează mai mult decât de obicei. Apasă „Încearcă din nou” — melodia ta nu se pierde.");
         } catch (err) {
           elErrMsg.textContent = err.message || "Eroare temporară. Încearcă din nou.";
           show("error");
         }
       }
 
-      document.getElementById("btn-retry").addEventListener("click", run);
-      run();
+      document.getElementById("btn-retry").addEventListener("click", pollUntilReady);
+      pollUntilReady();
     })();
   </script>
 </body>

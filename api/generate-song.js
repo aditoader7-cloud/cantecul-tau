@@ -13,9 +13,18 @@ async function getBlobJson(pathname) {
   const { blobs } = await list({ prefix: pathname, limit: 1 });
   const match = blobs.find((b) => b.pathname === pathname);
   if (!match) return null;
-  const r = await fetch(match.url);
+  const r = await fetch(`${match.url}?t=${Date.now()}`, { cache: "no-store" });
   if (!r.ok) return null;
   return r.json();
+}
+
+async function saveOrderBlob(pathname, data) {
+  await put(pathname, JSON.stringify(data), {
+    access: "public",
+    addRandomSuffix: false,
+    allowOverwrite: true,
+    contentType: "application/json",
+  });
 }
 
 async function sendResendEmail({ to, subject, html }) {
@@ -57,10 +66,6 @@ async function sendTwilioSms({ to, body }) {
   }
 }
 
-function sleep(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
 async function generateRomanianLyricsWithGemini(order, geminiKey) {
   if (!geminiKey) return "";
   try {
@@ -99,7 +104,7 @@ async function generateRomanianLyricsWithGemini(order, geminiKey) {
   }
 }
 
-async function generateWithKieSuno(order, kieKey, origin, geminiKey) {
+async function startKieSunoTask(order, kieKey, origin, geminiKey) {
   const model = process.env.KIE_SUNO_MODEL || "V4_5";
   const voiceTag = order.voice.toLowerCase().includes("masculin")
     ? "warm emotional male vocal"
@@ -130,8 +135,8 @@ async function generateWithKieSuno(order, kieKey, origin, geminiKey) {
     };
   } else {
     const simplePrompt = [
-      `Melodie în limba română, stil ${order.genre}, atmosferă ${order.mood}, ${voiceTag}, pentru ${order.recipientName} (${order.recipientRelation || "persoană dragă"}), ocazie: ${order.occasion}.`,
-      `Include detalii: ${order.memories}.`,
+      `Melodie emoționantă în limba română, stil ${order.genre}, atmosferă ${order.mood}, ${voiceTag}, pentru ${order.recipientName} (${order.recipientRelation || "persoană dragă"}), ocazie: ${order.occasion}.`,
+      `Include aceste detalii: ${order.memories}.`,
       order.message ? `Mesaj: ${order.message}.` : "",
     ]
       .filter(Boolean)
@@ -162,117 +167,50 @@ async function generateWithKieSuno(order, kieKey, origin, geminiKey) {
     throw new Error(createJson?.msg || createJson?.message || "Kie.ai nu a putut porni generarea melodiei.");
   }
 
-  // Polling până melodia este gata (de obicei 30-75 secunde)
-  let track = null;
-  for (let attempt = 0; attempt < 55; attempt++) {
-    await sleep(4000);
-    const pollRes = await fetch(
-      `https://api.kie.ai/api/v1/generate/record-info?taskId=${encodeURIComponent(taskId)}`,
-      {
-        headers: { Authorization: `Bearer ${kieKey}` },
-      }
-    );
-    const pollJson = await pollRes.json();
-    const status = String(pollJson?.data?.status || "").toUpperCase();
-    const sunoList = pollJson?.data?.response?.sunoData || [];
-
-    if (status === "SUCCESS" || (status === "FIRST_SUCCESS" && sunoList[0]?.audioUrl)) {
-      track = sunoList.find((t) => t.audioUrl) || sunoList[0];
-      if (track?.audioUrl) break;
-    }
-
-    if (
-      status.includes("FAILED") ||
-      status === "SENSITIVE_WORD_ERROR" ||
-      status === "CALLBACK_EXCEPTION"
-    ) {
-      throw new Error(pollJson?.data?.errorMessage || `Generarea a eșuat (${status}).`);
-    }
-  }
-
-  if (!track || !track.audioUrl) {
-    throw new Error("Generarea durează mai mult decât de obicei. Reîncarcă pagina în 20 secunde.");
-  }
-
-  const audioResp = await fetch(track.audioUrl);
-  if (!audioResp.ok) {
-    throw new Error("Nu s-a putut descărca fișierul audio generat.");
-  }
-  const audioBuffer = Buffer.from(await audioResp.arrayBuffer());
-
-  return {
-    audioBuffer,
-    audioMime: "audio/mpeg",
-    ext: "mp3",
-    lyricsText: customLyrics || track.prompt || "",
-  };
+  return { taskId, customLyrics };
 }
 
-async function generateWithGoogleLyria(order, geminiKey) {
-  const voiceHint = order.voice.toLowerCase().includes("masculin")
-    ? "warm emotional male lead vocal"
-    : order.voice.toLowerCase().includes("feminin")
-    ? "warm expressive female lead vocal"
-    : "warm expressive lead vocal";
-
-  const lyriaPrompt = [
-    `Create a complete, studio-quality personalized song sung in natural, clear Romanian (limba română).`,
-    `Style & Genre: ${order.genre}, mood: ${order.mood}, ${voiceHint}, rich acoustic & modern studio instrumentation.`,
-    `Dedication: A heartfelt gift song for ${order.recipientName} (${order.recipientRelation || "loved one"}) on the occasion of ${order.occasion}.`,
-    `Include these real personal memories and details naturally in the Romanian lyrics: ${order.memories}.`,
-    order.message ? `Closing personal message to weave into the chorus/outro: ${order.message}.` : "",
-    `Make sure the name "${order.recipientName}" is sung clearly and emotionally in the chorus.`,
-    `Also output the complete Romanian lyrics as text.`,
-  ]
-    .filter(Boolean)
-    .join("\n");
-
-  const lyriaModel = process.env.LYRIA_MODEL || "lyria-3.5";
-  const lyriaRes = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(lyriaModel)}:generateContent`,
+async function checkKieSunoTask(taskId, kieKey) {
+  const pollRes = await fetch(
+    `https://api.kie.ai/api/v1/generate/record-info?taskId=${encodeURIComponent(taskId)}`,
     {
-      method: "POST",
-      headers: {
-        "x-goog-api-key": geminiKey,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: lyriaPrompt }] }],
-        generationConfig: {
-          responseModalities: ["AUDIO", "TEXT"],
-        },
-      }),
+      headers: { Authorization: `Bearer ${kieKey}` },
     }
   );
+  const pollJson = await pollRes.json();
+  const status = String(pollJson?.data?.status || "PENDING").toUpperCase();
+  const sunoList = pollJson?.data?.response?.sunoData || [];
+  const readyTrack = sunoList.find((t) => t.audioUrl) || null;
 
-  const lyriaJson = await lyriaRes.json();
-  if (!lyriaRes.ok) {
-    throw new Error(lyriaJson?.error?.message || "Generarea audio Lyria a întâmpinat o eroare temporară.");
+  if (status === "SUCCESS" || (status === "FIRST_SUCCESS" && readyTrack)) {
+    return { done: true, status, track: readyTrack };
   }
-
-  const parts = lyriaJson?.candidates?.[0]?.content?.parts || [];
-  let audioBase64 = "";
-  let audioMime = "audio/mpeg";
-  let lyricsText = "";
-
-  for (const part of parts) {
-    if (part.text) lyricsText += (lyricsText ? "\n" : "") + part.text;
-    const inline = part.inlineData || part.inline_data;
-    if (inline && inline.data) {
-      audioBase64 = inline.data;
-      audioMime = inline.mimeType || inline.mime_type || "audio/mpeg";
-    }
+  if (
+    status.includes("FAILED") ||
+    status === "SENSITIVE_WORD_ERROR" ||
+    status === "CALLBACK_EXCEPTION"
+  ) {
+    return {
+      failed: true,
+      status,
+      error: pollJson?.data?.errorMessage || `Generarea a eșuat (${status}).`,
+    };
   }
+  return { done: false, status };
+}
 
-  if (!audioBase64) {
-    throw new Error("Modelul audio nu a returnat fișierul MP3.");
-  }
-
+function publicOrderView(order) {
   return {
-    audioBuffer: Buffer.from(audioBase64, "base64"),
-    audioMime,
-    ext: audioMime.includes("wav") ? "wav" : "mp3",
-    lyricsText: lyricsText.trim(),
+    orderCode: order.orderCode,
+    status: order.status,
+    stage: order.stage || "",
+    recipientName: order.recipientName,
+    occasion: order.occasion,
+    genre: order.genre,
+    mood: order.mood,
+    audioUrl: order.audioUrl || "",
+    lyrics: order.lyrics || "",
+    giftUrl: order.giftUrl || "",
   };
 }
 
@@ -284,7 +222,7 @@ export default async function handler(req, res) {
   const stripeKey = process.env.STRIPE_SECRET_KEY;
   const kieKey = process.env.KIE_API_KEY;
   const geminiKey = process.env.GEMINI_API_KEY;
-  if (!stripeKey || (!kieKey && !geminiKey) || !process.env.BLOB_READ_WRITE_TOKEN) {
+  if (!stripeKey || !kieKey || !process.env.BLOB_READ_WRITE_TOKEN) {
     return res.status(500).json({
       error: "Serverul automat nu are încă toate cheile configurate (STRIPE_SECRET_KEY, KIE_API_KEY, BLOB_READ_WRITE_TOKEN).",
     });
@@ -309,17 +247,17 @@ export default async function handler(req, res) {
     const orderCode = session.client_reference_id || session.metadata?.orderCode || `CT-${sessionId.slice(-6)}`;
     const blobPath = `orders/${orderCode}.json`;
 
-    // 2. Dacă melodia e deja generată (refresh pagină), o returnăm instant
+    // 2. Citește comanda din Vercel Blob (sau reconstruiește din Stripe metadata)
     let order = await getBlobJson(blobPath);
     if (order && order.status === "ready" && order.audioUrl) {
-      return res.status(200).json(order);
+      return res.status(200).json(publicOrderView(order));
     }
 
     if (!order) {
       const m = session.metadata || {};
       order = {
         orderCode,
-        status: "generating",
+        status: "pending_payment",
         createdAt: new Date().toISOString(),
         recipientName: m.recipientName || "Persoana ta dragă",
         recipientRelation: m.recipientRelation || "",
@@ -338,36 +276,68 @@ export default async function handler(req, res) {
       process.env.SITE_URL ||
       (req.headers.origin || `https://${req.headers.host || "cantecul-tau.vercel.app"}`);
 
-    // 3. Generează melodia: prioritate Kie.ai (Suno V4.5), fallback Google Lyria
-    const generated = kieKey
-      ? await generateWithKieSuno(order, kieKey, origin, geminiKey)
-      : await generateWithGoogleLyria(order, geminiKey);
+    // 3A. Dacă nu am pornit încă generarea pe Kie.ai, o pornim acum (1 singură dată, anti dublă-taxare!)
+    if (!order.kieTaskId) {
+      const { taskId, customLyrics } = await startKieSunoTask(order, kieKey, origin, geminiKey);
+      order = {
+        ...order,
+        status: "generating",
+        stage: "PENDING",
+        kieTaskId: taskId,
+        customLyrics: customLyrics || "",
+        startedAt: new Date().toISOString(),
+      };
+      await saveOrderBlob(blobPath, order);
+      return res.status(200).json(publicOrderView(order));
+    }
 
-    const audioBlob = await put(`songs/${orderCode}.${generated.ext}`, generated.audioBuffer, {
+    // 3B. Generarea e deja pornită — verificăm statusul pe Kie.ai (~300ms, nu blochează serverul!)
+    const check = await checkKieSunoTask(order.kieTaskId, kieKey);
+
+    if (check.failed) {
+      // Resetăm kieTaskId ca butonul „Încearcă din nou” să poată regenera curat
+      order = { ...order, status: "failed", kieTaskId: "", lastError: check.error };
+      await saveOrderBlob(blobPath, order);
+      return res.status(502).json({ error: check.error });
+    }
+
+    if (!check.done || !check.track?.audioUrl) {
+      return res.status(200).json({
+        ...publicOrderView(order),
+        status: "generating",
+        stage: check.status,
+      });
+    }
+
+    // 4. Melodia este gata! O descărcăm și o salvăm permanent în Vercel Blob
+    const audioResp = await fetch(check.track.audioUrl);
+    if (!audioResp.ok) {
+      return res.status(200).json({ ...publicOrderView(order), status: "generating", stage: "FINALIZING" });
+    }
+    const audioBuffer = Buffer.from(await audioResp.arrayBuffer());
+
+    const audioBlob = await put(`songs/${orderCode}.mp3`, audioBuffer, {
       access: "public",
       addRandomSuffix: false,
-      contentType: generated.audioMime,
+      allowOverwrite: true,
+      contentType: "audio/mpeg",
     });
 
     const giftUrl = `${origin}/melodie.html?id=${encodeURIComponent(orderCode)}`;
-
     const finalOrder = {
       ...order,
       status: "ready",
+      stage: "READY",
       completedAt: new Date().toISOString(),
       audioUrl: audioBlob.url,
-      audioMime: generated.audioMime,
-      lyrics: generated.lyricsText,
+      audioMime: "audio/mpeg",
+      lyrics: (order.customLyrics || check.track.prompt || "").trim(),
       giftUrl,
     };
 
-    await put(blobPath, JSON.stringify(finalOrder), {
-      access: "public",
-      addRandomSuffix: false,
-      contentType: "application/json",
-    });
+    await saveOrderBlob(blobPath, finalOrder);
 
-    // 4. Livrare automată pe Email (client + copie admin) & SMS (dacă sunt configurate)
+    // 5. Livrare opțională pe Email & SMS (dacă sunt configurate)
     const recipients = [process.env.ADMIN_EMAIL || "contact.cantecultau@gmail.com"];
     if (finalOrder.email) recipients.push(finalOrder.email);
 
@@ -396,7 +366,7 @@ export default async function handler(req, res) {
       });
     }
 
-    return res.status(200).json(finalOrder);
+    return res.status(200).json(publicOrderView(finalOrder));
   } catch (err) {
     console.error("generate-song error:", err);
     return res.status(502).json({ error: err.message || "Eroare la generarea melodiei. Reîncearcă pagina." });

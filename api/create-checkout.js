@@ -58,6 +58,7 @@ export default async function handler(req, res) {
       await put(`orders/${orderCode}.json`, JSON.stringify(orderRecord), {
         access: "public",
         addRandomSuffix: false,
+        allowOverwrite: true,
         contentType: "application/json",
       });
     }
