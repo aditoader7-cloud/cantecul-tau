@@ -38,11 +38,16 @@
       letter-spacing: 0.02em;
       margin-bottom: 14px;
     }
+    .site-header__inner { gap: 10px; }
+    .brand { flex-shrink: 0; }
+    .brand__wordmark { white-space: nowrap; font-size: 18px; }
+    .header-cta { white-space: nowrap; flex-shrink: 0; padding: 9px 14px !important; font-size: 13px !important; }
     .gift-kicker {
       font-family: "Caveat", cursive;
-      font-size: 24px;
+      font-size: 21px;
+      line-height: 1.2;
       color: var(--accent);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
     .gift-title {
       font-size: clamp(1.85rem, 5vw, 2.6rem);
@@ -94,12 +99,10 @@
     }
     .gift-player__name {
       font-family: "Fraunces", serif;
-      font-size: 18px;
+      font-size: 17px;
+      line-height: 1.25;
       font-weight: 600;
       color: #faf7f2;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
     .gift-player__controls {
       display: flex;
@@ -297,7 +300,7 @@
         </span>
         <span class="brand__wordmark">Cântecul Tău</span>
       </a>
-      <a href="/" class="btn btn--ghost btn--sm">Creează o melodie</a>
+      <a href="/" class="btn btn--ghost btn--sm header-cta">Creează una</a>
     </div>
   </header>
 
@@ -488,7 +491,7 @@
         document.getElementById("gift-code-badge").textContent = `Cadou personalizat · #${order.orderCode}`;
         document.getElementById("gift-title").textContent = `O melodie pentru ${cleanName}`;
         document.getElementById("gift-meta").textContent = [order.occasion, order.genre, order.mood].filter(Boolean).join(" · ");
-        document.getElementById("gift-track-name").textContent = `O melodie pentru ${cleanName} — Cântecul Tău`;
+        document.getElementById("gift-track-name").textContent = `O melodie pentru ${cleanName}`;
 
         audio.src = order.audioUrl;
 
