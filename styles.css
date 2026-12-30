@@ -1252,7 +1252,7 @@ body.modal-open {
 .input {
   width: 100%;
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: 16px;
   color: var(--ink);
   background: var(--bg);
   border: 1px solid var(--border);
@@ -1491,8 +1491,24 @@ body.modal-open {
 
 .checkout-panel__actions {
   display: grid;
-  gap: 12px;
+  justify-items: center;
+  gap: 14px;
   margin-bottom: 18px;
+}
+
+.checkout-wa-link {
+  display: inline-block;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-on-dark-muted);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding: 6px 4px;
+  transition: color 0.15s ease;
+}
+
+.checkout-wa-link:hover {
+  color: #ffffff;
 }
 
 .checkout-panel__trust {
@@ -1974,9 +1990,11 @@ body.modal-open {
 }
 
 .footer-col a {
+  display: inline-block;
   text-decoration: none;
   color: var(--ink);
   font-size: 14.5px;
+  line-height: 1.45;
   transition: color 0.15s ease;
 }
 

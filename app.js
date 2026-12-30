@@ -163,6 +163,7 @@
       const idx = Number(card.dataset.idx);
       const playingThis = isPlaying && idx === activeSampleIdx;
       card.classList.toggle("is-playing", playingThis);
+      card.setAttribute("aria-pressed", playingThis ? "true" : "false");
       const bar = card.querySelector(".story-card__progress");
       if (bar) bar.style.width = playingThis ? `${Math.round(progressRatio * 100)}%` : "0%";
     });
@@ -417,6 +418,7 @@
     if (titEl) titEl.textContent = sample.title;
     if (recEl) recEl.textContent = `${sample.recipient} · ${sample.genre}`;
     if (durationEl) durationEl.textContent = sample.duration;
+    playBtn?.setAttribute("aria-label", `Redă ${sample.title}`);
     const thumb = sample.thumbSrc || sample.imageSrc;
     if (heroVinylImg && thumb) {
       heroVinylImg.src = thumb;
@@ -640,6 +642,8 @@
     if (btnSubmit) btnSubmit.hidden = currentStep !== totalSteps;
 
     if (currentStep === 4) updateLiveSummary();
+    const modalEl = document.getElementById("order-modal");
+    if (modalEl && !modalEl.hidden) modalEl.scrollTop = 0;
   }
 
   function validateStep(step) {
@@ -730,6 +734,14 @@
 
   form?.addEventListener("submit", async (e) => {
     e.preventDefault();
+    // Dacă utilizatorul apasă Enter pe Pașii 1–3, avansează la pasul următor în loc să valideze Pasul 4
+    if (currentStep < totalSteps) {
+      if (validateStep(currentStep)) {
+        goToStep(currentStep + 1);
+        saveDraft();
+      }
+      return;
+    }
     if (isSubmittingOrder || !validateStep(4)) return;
 
     isSubmittingOrder = true;
@@ -748,10 +760,9 @@
       btnSubmit.innerHTML = originalSubmitHtml;
     }
 
-    // Salvează ultima comandă și curăță draft-ul
+    // Salvează ultima comandă (păstrăm draft-ul în caz că utilizatorul revine din 3DS/bancă)
     try {
       localStorage.setItem("cantecul_tau_last_order", JSON.stringify({ orderCode, ...orderState }));
-      localStorage.removeItem(DRAFT_KEY);
     } catch {
       // Ignoră
     }
@@ -773,7 +784,8 @@
 
     form.hidden = true;
     if (checkoutPanel) checkoutPanel.hidden = false;
-    checkoutPanel?.scrollIntoView({ behavior: "smooth", block: "center" });
+    const modalEl = document.getElementById("order-modal");
+    if (modalEl) modalEl.scrollTop = 0;
   });
 
   document.getElementById("btn-edit-order")?.addEventListener("click", () => {
