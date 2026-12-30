@@ -752,7 +752,26 @@
     }
 
     const orderCode = generateOrderCode();
-    await sendToFormspreeIfConfigured(orderCode);
+    // Trimite copie de rezervă și pe Formspree (nu blochează plata)
+    sendToFormspreeIfConfigured(orderCode);
+
+    // 1. Încearcă fluxul 100% automat (/api/create-checkout -> Stripe -> /melodie.html)
+    try {
+      const autoRes = await fetch("/api/create-checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(orderState),
+      });
+      if (autoRes.ok) {
+        const autoData = await autoRes.json();
+        if (autoData && autoData.url) {
+          window.location.href = autoData.url;
+          return;
+        }
+      }
+    } catch {
+      // Dacă serverul automat nu are încă cheile setate, continuăm cu Payment Link-ul standard
+    }
 
     isSubmittingOrder = false;
     if (btnSubmit) {

@@ -1,0 +1,13 @@
+{
+  "functions": {
+    "api/generate-song.js": {
+      "maxDuration": 300
+    },
+    "api/create-checkout.js": {
+      "maxDuration": 30
+    },
+    "api/order.js": {
+      "maxDuration": 15
+    }
+  }
+}
