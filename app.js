@@ -752,6 +752,16 @@
     }
 
     const orderCode = generateOrderCode();
+    // Raportează InitiateCheckout spre TikTok Pixel
+    try {
+      window.ttq?.track("InitiateCheckout", {
+        content_type: "product",
+        content_id: orderCode,
+        content_name: "Melodie Personalizata",
+        value: Number(cfg.priceRon || 59),
+        currency: "RON",
+      });
+    } catch {}
     // Trimite copie de rezervă și pe Formspree (nu blochează plata)
     sendToFormspreeIfConfigured(orderCode);
 
@@ -822,6 +832,14 @@
     orderModal.hidden = false;
     document.body.classList.add("modal-open");
     orderModal.scrollTop = 0;
+    try {
+      window.ttq?.track("AddToCart", {
+        content_type: "product",
+        content_name: "Melodie Personalizata",
+        value: Number(cfg.priceRon || 59),
+        currency: "RON",
+      });
+    } catch {}
   }
 
   function closeOrderModal() {
