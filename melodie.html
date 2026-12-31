@@ -559,10 +559,8 @@
             if (sessionId && order.orderCode) {
               const trackedKey = `cantecul_tau_tt_paid_${order.orderCode}`;
               if (!localStorage.getItem(trackedKey)) {
-                window.ttq?.track("CompletePayment", {
-                  content_type: "product",
-                  content_id: order.orderCode,
-                  content_name: "Melodie Personalizata",
+                window.ttq?.track("Purchase", {
+                  contents: [{ content_id: order.orderCode, content_type: "product", content_name: "Melodie Personalizata" }],
                   value: Number((window.SITE_CONFIG && window.SITE_CONFIG.priceRon) || 59),
                   currency: "RON",
                 });

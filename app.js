@@ -755,9 +755,7 @@
     // Raportează InitiateCheckout spre TikTok Pixel
     try {
       window.ttq?.track("InitiateCheckout", {
-        content_type: "product",
-        content_id: orderCode,
-        content_name: "Melodie Personalizata",
+        contents: [{ content_id: orderCode, content_type: "product", content_name: "Melodie Personalizata" }],
         value: Number(cfg.priceRon || 59),
         currency: "RON",
       });
@@ -834,8 +832,7 @@
     orderModal.scrollTop = 0;
     try {
       window.ttq?.track("AddToCart", {
-        content_type: "product",
-        content_name: "Melodie Personalizata",
+        contents: [{ content_id: "melodie-personalizata", content_type: "product", content_name: "Melodie Personalizata" }],
         value: Number(cfg.priceRon || 59),
         currency: "RON",
       });
