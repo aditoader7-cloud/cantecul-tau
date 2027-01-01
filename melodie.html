@@ -561,7 +561,7 @@
               if (!localStorage.getItem(trackedKey)) {
                 window.ttq?.track("Purchase", {
                   contents: [{ content_id: order.orderCode, content_type: "product", content_name: "Melodie Personalizata" }],
-                  value: Number((window.SITE_CONFIG && window.SITE_CONFIG.priceRon) || 59),
+                  value: Number((window.SITE_CONFIG && window.SITE_CONFIG.priceLei) || 39),
                   currency: "RON",
                 });
                 localStorage.setItem(trackedKey, "1");

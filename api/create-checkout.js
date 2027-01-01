@@ -66,9 +66,9 @@ export default async function handler(req, res) {
     const origin =
       process.env.SITE_URL ||
       (req.headers.origin || `https://${req.headers.host || "cantecul-tau.vercel.app"}`);
-    const priceBani = Number(process.env.SONG_PRICE_BANI || 5900);
+    const priceBani = Number(process.env.SONG_PRICE_BANI || 3900);
 
-    // Creează sesiunea Stripe Checkout (59 RON — plată unică)
+    // Creează sesiunea Stripe Checkout (39 RON — plată unică)
     const params = new URLSearchParams();
     params.set("mode", "payment");
     params.set("client_reference_id", orderCode);

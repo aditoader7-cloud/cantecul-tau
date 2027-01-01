@@ -8,10 +8,10 @@
   <link rel="apple-touch-icon" href="images/logo-profil.png" />
   <meta
     name="description"
-    content="Transformă amintirile voastre într-o melodie personalizată. Plată unică 59 lei, fără abonament. Livrare rapidă pe WhatsApp de Revelion, zi de naștere sau aniversare."
+    content="Transformă amintirile voastre într-o melodie personalizată. Plată unică 39 lei (redus de la 129 lei), fără abonament. Livrare rapidă pe WhatsApp."
   />
   <meta property="og:title" content="Cântecul Tău — Melodii personalizate pentru oamenii dragi" />
-  <meta property="og:description" content="Transformă povestea voastră într-o melodie completă în 2–4 minute. Plată unică 59 lei, fără abonament." />
+  <meta property="og:description" content="Transformă povestea voastră într-o melodie completă în 2–4 minute. Plată unică 39 lei, fără abonament." />
   <meta property="og:image" content="https://cantecul-tau.vercel.app/images/hero-couple.jpg" />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -29,7 +29,7 @@
       ttq.page();
       ttq.track('ViewContent', {
         contents: [{ content_id: 'melodie-personalizata', content_type: 'product', content_name: 'Melodie Personalizata' }],
-        value: 59,
+        value: 39,
         currency: 'RON'
       });
     }(window, document, 'ttq');
@@ -44,7 +44,7 @@
         <path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7L12 3z"/>
       </svg>
       <span id="seasonal-banner-text">
-        Ofertă de Anul Nou: reducere 54% · Livrare în 2–4 min · Expiră în
+        Ofertă de Anul Nou: reducere 70% · Livrare în 2–4 min · Expiră în
       </span>
       <span class="countdown-pill" data-countdown>04:00:00</span>
     </div>
@@ -109,7 +109,7 @@
             <div class="hero-quick__chips">
               <button type="button" class="hero-quick__chip" data-quick-relation="Partener / Parteneră" data-quick-occasion="Aniversare">Partener / Iubită</button>
               <button type="button" class="hero-quick__chip" data-quick-relation="Mamă" data-quick-occasion="Zi de naștere">Mama</button>
-              <button type="button" class="hero-quick__chip" data-quick-relation="Bunic / Bunică" data-quick-occasion="Zi de naștere">Bunic / Tată</button>
+              <button type="button" class="hero-quick__chip" data-quick-relation="Bunic / Tată" data-quick-occasion="Zi de naștere">Bunic / Tată</button>
               <button type="button" class="hero-quick__chip" data-quick-relation="Prieten / Prietenă" data-quick-occasion="Zi de naștere">Prietenă / Prieten</button>
             </div>
           </div>
@@ -399,34 +399,22 @@
           <div class="builder-header">
             <div>
               <h2 id="builder-title">Creează-ți melodia personalizată</h2>
-              <p>Durează ~2 minute. Progresul tău se salvează automat, iar plata apare abia la final.</p>
+              <p>Durează ~30 de secunde (doar 2 pași). Progresul se salvează automat.</p>
             </div>
             <div class="builder-progress" aria-label="Progres formular">
-              <span class="builder-progress__label" id="step-indicator">Pasul 1 din 4</span>
+              <span class="builder-progress__label" id="step-indicator">Pasul 1 din 2</span>
               <div class="builder-progress__bar">
-                <div class="builder-progress__fill" id="step-progress-fill" style="width: 25%"></div>
+                <div class="builder-progress__fill" id="step-progress-fill" style="width: 50%"></div>
               </div>
             </div>
           </div>
 
-          <!-- Formularul propriu-zis -->
+          <!-- Formularul propriu-zis (2 pași ultra-rapizi pe mobil) -->
           <form id="song-order-form" class="builder-form" novalidate>
-            <!-- PASUL 1 -->
+            <!-- PASUL 1: Cine, Ocazie, Stil & Voce -->
             <div class="form-step is-active" data-step="1">
               <div class="field-group">
-                <label class="field-label">Pentru cine este melodia?</label>
-                <div class="chip-grid" data-field="recipientRelation">
-                  <button type="button" class="chip" data-value="Partener / Parteneră">Partener / Parteneră</button>
-                  <button type="button" class="chip" data-value="Mamă / Tată">Mamă / Tată</button>
-                  <button type="button" class="chip" data-value="Prieten / Prietenă">Prieten / Prietenă</button>
-                  <button type="button" class="chip" data-value="Copil">Copil</button>
-                  <button type="button" class="chip" data-value="Frate / Soră">Frate / Soră</button>
-                  <button type="button" class="chip" data-value="Familie / Gașcă">Familie / Gașcă</button>
-                </div>
-              </div>
-
-              <div class="field-group">
-                <label class="field-label" for="recipient-name">Cum o/îl cheamă? (numele care apare în melodie)</label>
+                <label class="field-label" for="recipient-name">Cum o/îl cheamă? (numele cântat în melodie)</label>
                 <input
                   id="recipient-name"
                   name="recipientName"
@@ -439,46 +427,30 @@
               </div>
 
               <div class="field-group">
-                <label class="field-label">Cu ce ocazie o oferi?</label>
-                <div class="chip-grid" data-field="occasion">
-                  <button type="button" class="chip chip--featured" data-value="Revelion 2027">Revelion 2027</button>
-                  <button type="button" class="chip" data-value="Zi de naștere">Zi de naștere</button>
-                  <button type="button" class="chip" data-value="Aniversare / Iubire">Aniversare / Iubire</button>
-                  <button type="button" class="chip" data-value="Mulțumire / Recunoștință">Mulțumire</button>
-                  <button type="button" class="chip" data-value="Nuntă / Logodnă">Nuntă / Logodnă</button>
-                  <button type="button" class="chip" data-value="Fără o ocazie anume">Fără o ocazie anume</button>
+                <label class="field-label">Pentru cine & ocazie</label>
+                <div class="chip-grid" data-field="recipientRelation">
+                  <button type="button" class="chip" data-value="Partener / Parteneră">Partener / Iubită</button>
+                  <button type="button" class="chip" data-value="Mamă">Mamă</button>
+                  <button type="button" class="chip" data-value="Bunic / Tată">Bunic / Tată</button>
+                  <button type="button" class="chip" data-value="Prieten / Prietenă">Prieten / Prietenă</button>
+                  <button type="button" class="chip" data-value="Copil / Familie">Copil / Familie</button>
                 </div>
               </div>
-            </div>
 
-            <!-- PASUL 2 -->
-            <div class="form-step" data-step="2">
               <div class="field-group">
-                <label class="field-label">Alege stilul muzical</label>
+                <label class="field-label">Stil muzical</label>
                 <div class="chip-grid" data-field="genre">
                   <button type="button" class="chip" data-value="Pop">Pop</button>
                   <button type="button" class="chip" data-value="Acustic / Baladă">Acustic / Baladă</button>
-                  <button type="button" class="chip" data-value="Dance / Petrecere">Dance / Petrecere</button>
                   <button type="button" class="chip" data-value="Manele / De suflet">Manele / De suflet</button>
-                  <button type="button" class="chip" data-value="Rap / Hip-Hop">Rap / Hip-Hop</button>
                   <button type="button" class="chip" data-value="Folk">Folk</button>
-                  <button type="button" class="chip" data-value="Rock">Rock</button>
+                  <button type="button" class="chip" data-value="Dance / Petrecere">Dance / Veselă</button>
+                  <button type="button" class="chip" data-value="Rap / Hip-Hop">Rap / Hip-Hop</button>
                 </div>
               </div>
 
               <div class="field-group">
-                <label class="field-label">Ce stare vrei să transmită?</label>
-                <div class="chip-grid" data-field="mood">
-                  <button type="button" class="chip" data-value="Emoționantă">Emoționantă</button>
-                  <button type="button" class="chip" data-value="Romantică">Romantică</button>
-                  <button type="button" class="chip" data-value="Veselă / De Revelion">Veselă / Festivă</button>
-                  <button type="button" class="chip" data-value="Amuzantă">Amuzantă</button>
-                  <button type="button" class="chip" data-value="Nostalgică">Nostalgică</button>
-                </div>
-              </div>
-
-              <div class="field-group">
-                <label class="field-label">Preferință pentru voce</label>
+                <label class="field-label">Voce preferată</label>
                 <div class="chip-grid chip-grid--3" data-field="voice">
                   <button type="button" class="chip" data-value="Voce feminină">Voce feminină</button>
                   <button type="button" class="chip" data-value="Voce masculină">Voce masculină</button>
@@ -487,47 +459,37 @@
               </div>
             </div>
 
-            <!-- PASUL 3 -->
-            <div class="form-step" data-step="3">
+            <!-- PASUL 2: Povestea (cu 1-tap idei) + WhatsApp + Rezumat 39 lei (-70%) -->
+            <div class="form-step" data-step="2">
               <div class="field-group">
                 <label class="field-label" for="story-memories">
-                  Ce amintiri, detalii sau glume interne vrei să apară în versuri?
+                  Scrie 1–2 amintiri sau apasă pe ideile de mai jos:
                 </label>
+                <div class="memory-ideas" aria-label="Idei rapide de amintiri">
+                  <button type="button" class="memory-idea-chip" data-memory-idea="Zâmbetul care îmi face fiecare zi mai frumoasă">+ Zâmbetul care îmi face ziua</button>
+                  <button type="button" class="memory-idea-chip" data-memory-idea="Prima noastră vacanță împreună">+ Prima noastră vacanță</button>
+                  <button type="button" class="memory-idea-chip" data-memory-idea="Îți mulțumesc pentru tot sprijinul și iubirea ta">+ Îți mulțumesc pentru tot</button>
+                  <button type="button" class="memory-idea-chip" data-memory-idea="La mulți ani din suflet, să fii mereu sănătoasă și fericită">+ La mulți ani din suflet</button>
+                  <button type="button" class="memory-idea-chip" data-memory-idea="Oriunde aș fi, acasă este mereu lângă tine">+ Acasă e lângă tine</button>
+                </div>
                 <textarea
                   id="story-memories"
                   name="memories"
                   class="input textarea"
-                  rows="4"
-                  placeholder="ex.: Ne-am cunoscut la mare acum 3 ani, adoră cafeaua dimineața, râde mereu când gătim paste, anul acesta ne mutăm împreună..."
+                  rows="3"
+                  placeholder="ex.: Ne-am cunoscut la mare, adoră cafeaua dimineața, vreau să-i spun că o iubesc enorm..."
                   required
                 ></textarea>
-                <p class="field-help">Cu cât ne dai 2–3 detalii reale, cu atât reacția va fi mai puternică.</p>
               </div>
 
-              <div class="field-group">
-                <label class="field-label" for="story-message">
-                  Mesajul tău de final (ce vrei să-i transmiți prin această melodie?)
-                </label>
-                <textarea
-                  id="story-message"
-                  name="message"
-                  class="input textarea"
-                  rows="3"
-                  placeholder="ex.: Îți mulțumesc că ești lângă mine. Să avem un 2027 plin de sănătate și momente frumoase împreună!"
-                ></textarea>
-              </div>
-            </div>
-
-            <!-- PASUL 4 -->
-            <div class="form-step" data-step="4">
               <div class="urgency-strip" role="status">
                 <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <circle cx="12" cy="12" r="9"/>
                   <path d="M12 7v5l3 2" stroke-linecap="round"/>
                 </svg>
                 <span>
-                  <strong>Ofertă limitată (-54%)!</strong> Reducerea expiră în
-                  <strong class="urgency-strip__time" data-countdown>04:00:00</strong> — după expirare prețul revine la <span data-old-price>129 lei</span>!
+                  <strong>Ofertă limitată (-70%)!</strong> Reducerea expiră în
+                  <strong class="urgency-strip__time" data-countdown>04:00:00</strong> — apoi revine la <span data-old-price>129 lei</span>!
                 </span>
               </div>
 
@@ -536,8 +498,8 @@
                   <span class="live-summary__label">Rezumatul melodiei tale</span>
                   <span class="live-summary__pricing">
                     <span class="live-summary__old" data-old-price>129 lei</span>
-                    <span class="live-summary__price" data-price>59 lei</span>
-                    <span class="live-summary__badge">-54%</span>
+                    <span class="live-summary__price" data-price>39 lei</span>
+                    <span class="live-summary__badge">-70%</span>
                   </span>
                 </div>
                 <p class="live-summary__title" id="summary-title">O melodie pentru ...</p>
@@ -546,7 +508,7 @@
 
               <div class="field-row">
                 <div class="field-group">
-                  <label class="field-label" for="customer-phone">Număr WhatsApp (pentru livrare rapidă)</label>
+                  <label class="field-label" for="customer-phone">Număr WhatsApp (unde primești melodia)</label>
                   <input
                     id="customer-phone"
                     name="phone"
@@ -559,20 +521,20 @@
                 </div>
 
                 <div class="field-group">
-                  <label class="field-label" for="customer-email">Adresa ta de email (opțional)</label>
+                  <label class="field-label" for="customer-email">Email (opțional)</label>
                   <input
                     id="customer-email"
                     name="email"
                     type="email"
                     class="input"
-                    placeholder="ex.: nume@gmail.com (dacă ai)"
+                    placeholder="ex.: nume@gmail.com"
                     autocomplete="email"
                   />
                 </div>
               </div>
 
               <p class="checkout-note">
-                Finalizează acum cât oferta e activă: plătești o singură dată <strong data-price>59 lei</strong> (în loc de <span data-old-price>129 lei</span>) prin Stripe — fără abonament ascuns!
+                Plătești o singură dată <strong data-price>39 lei</strong> (redus cu 70% de la <span data-old-price>129 lei</span>) prin Stripe — fără abonament!
               </p>
             </div>
 
@@ -580,9 +542,9 @@
 
             <div class="builder-nav">
               <button type="button" id="btn-prev" class="btn btn--ghost" hidden>Înapoi</button>
-              <button type="button" id="btn-next" class="btn btn--primary">Continuă</button>
+              <button type="button" id="btn-next" class="btn btn--primary">Continuă spre poveste →</button>
               <button type="submit" id="btn-submit" class="btn btn--primary btn--lg" hidden>
-                Continuă spre plată — <span data-price>59 lei</span>
+                Continuă spre plată — <span data-price>39 lei</span>
               </button>
             </div>
           </form>
@@ -599,7 +561,7 @@
               <p class="checkout-panel__meta" id="checkout-song-meta"></p>
 
               <div class="checkout-urgency">
-                <strong>Nu rata reducerea de 70 lei!</strong> Oferta de <span data-price>59 lei</span> expiră în
+                <strong>Nu rata reducerea de 90 lei (-70%)!</strong> Oferta de <span data-price>39 lei</span> expiră în
                 <strong class="checkout-urgency__time" data-countdown>04:00:00</strong> — apoi revine la <span data-old-price>129 lei</span>!
               </div>
 
@@ -788,7 +750,7 @@
             </summary>
             <div class="faq-row__body">
               <p>
-                Tu completezi formularul scurt în 4 pași (pentru cine este, ocazia, stilul muzical și 2–3 amintiri reale). Noi transformăm povestea ta în versuri naturale în limba română și producem piesa completă cu voce expresivă și sunet clar de studio.
+                Tu completezi formularul scurt în 2 pași (pentru cine este, stilul muzical și 1–2 amintiri reale). Noi transformăm povestea ta în versuri naturale în limba română și producem piesa completă cu voce expresivă și sunet clar de studio.
               </p>
             </div>
           </details>

@@ -514,7 +514,7 @@
   };
 
   let currentStep = 1;
-  const totalSteps = 4;
+  const totalSteps = 2;
 
   const DRAFT_KEY = "cantecul_tau_order_draft";
 
@@ -641,7 +641,7 @@
     if (btnNext) btnNext.hidden = currentStep === totalSteps;
     if (btnSubmit) btnSubmit.hidden = currentStep !== totalSteps;
 
-    if (currentStep === 4) updateLiveSummary();
+    if (currentStep === 2) updateLiveSummary();
     const modalEl = document.getElementById("order-modal");
     if (modalEl && !modalEl.hidden) modalEl.scrollTop = 0;
   }
@@ -653,12 +653,12 @@
       document.getElementById("recipient-name")?.focus();
       return false;
     }
-    if (step === 3 && orderState.memories.length < 10) {
-      showError("Scrie cel puțin câteva cuvinte despre persoana dragă sau o amintire comună.");
-      document.getElementById("story-memories")?.focus();
-      return false;
-    }
-    if (step === 4) {
+    if (step === 2) {
+      if (orderState.memories.length < 6) {
+        showError("Scrie cel puțin câteva cuvinte sau apasă pe una din ideile rapide de mai sus.");
+        document.getElementById("story-memories")?.focus();
+        return false;
+      }
       const digitsOnly = orderState.phone.replace(/\D/g, "");
       if (digitsOnly.length < 9 || digitsOnly.length > 15) {
         showError("Introdu un număr de WhatsApp valid (ex. 07xx xxx xxx) pentru livrarea melodiei.");
@@ -673,6 +673,20 @@
     }
     return true;
   }
+
+  // Idei rapide 1-tap pentru amintiri (Pasul 2)
+  document.querySelectorAll("[data-memory-idea]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idea = btn.getAttribute("data-memory-idea") || "";
+      const ta = document.getElementById("story-memories");
+      if (!ta || !idea) return;
+      const cur = ta.value.trim();
+      ta.value = cur ? `${cur}. ${idea}` : idea;
+      hideError();
+      saveDraft();
+      ta.focus();
+    });
+  });
 
   btnNext?.addEventListener("click", () => {
     if (validateStep(currentStep)) goToStep(currentStep + 1);
@@ -742,7 +756,7 @@
       }
       return;
     }
-    if (isSubmittingOrder || !validateStep(4)) return;
+    if (isSubmittingOrder || !validateStep(2)) return;
 
     isSubmittingOrder = true;
     const originalSubmitHtml = btnSubmit ? btnSubmit.innerHTML : "";
@@ -756,7 +770,7 @@
     try {
       window.ttq?.track("InitiateCheckout", {
         contents: [{ content_id: orderCode, content_type: "product", content_name: "Melodie Personalizata" }],
-        value: Number(cfg.priceRon || 59),
+        value: Number(cfg.priceLei || 39),
         currency: "RON",
       });
     } catch {}
@@ -821,7 +835,7 @@
   document.getElementById("btn-edit-order")?.addEventListener("click", () => {
     if (checkoutPanel) checkoutPanel.hidden = true;
     if (form) form.hidden = false;
-    goToStep(4);
+    goToStep(2);
   });
 
   // 4. Deschidere/Închidere modal formular la click pe orice buton "Creează melodia"
@@ -836,7 +850,7 @@
     try {
       window.ttq?.track("AddToCart", {
         contents: [{ content_id: "melodie-personalizata", content_type: "product", content_name: "Melodie Personalizata" }],
-        value: Number(cfg.priceRon || 59),
+        value: Number(cfg.priceLei || 39),
         currency: "RON",
       });
     } catch {}
