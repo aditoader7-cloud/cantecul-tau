@@ -19,7 +19,7 @@ window.SITE_CONFIG = {
   // Banner sezonier de sus (pune showSeasonalBanner: false când vrei să-l ascunzi)
   showSeasonalBanner: true,
   seasonalBannerText:
-    "Ofertă de Anul Nou: reducere 70% · Livrare în 2–4 min · Expiră în",
+    "Ofertă specială (-70%): 39 lei în loc de 129 lei · Livrare automată 24/7 · Expiră în",
 
   // 1. STRIPE PAYMENT LINK
   // Creează un Payment Link în Stripe Dashboard (ex: https://buy.stripe.com/xxxxxxxx)
@@ -81,7 +81,7 @@ window.SITE_CONFIG = {
     },
     {
       id: "revelion",
-      tab: "Revelion",
+      tab: "Cuplu",
       title: "Un nou început împreună",
       recipient: "Pentru Andrei & Maria",
       genre: "Pop · Cald & Romantic",

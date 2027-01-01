@@ -309,14 +309,14 @@
         </span>
         <span class="brand__wordmark">Cântecul Tău</span>
       </a>
-      <a href="/" class="btn btn--ghost btn--sm header-cta">Creează una</a>
+      <a href="/" class="btn btn--ghost btn--sm header-cta">Creează o melodie</a>
     </div>
   </header>
 
   <main class="gift-main">
     <div class="container">
       <!-- Stare încărcare / generare -->
-      <div id="state-loading" class="gift-card gift-center">
+      <div id="state-loading" class="gift-card gift-center" aria-live="polite">
         <div class="spinner" aria-hidden="true"></div>
         <h1 class="gift-title" id="loading-title">Compunem melodia ta personalizată…</h1>
         <p class="gift-sub" id="loading-sub">
@@ -331,6 +331,9 @@
           <li id="step-audio">♫ Înregistrăm vocea și instrumentalul de studio</li>
           <li id="step-save">★ Pregătim link-ul tău privat de cadou + MP3</li>
         </ul>
+        <p class="gift-footer-note" style="margin-top: 20px;">
+          Ai nevoie de ajutor? <a href="https://wa.me/40759653377" target="_blank" rel="noopener noreferrer" style="color: var(--accent); font-weight: 600;">Scrie-ne pe WhatsApp</a>
+        </p>
       </div>
 
       <!-- Stare melodie gata -->
@@ -392,7 +395,8 @@
         </div>
 
         <p class="gift-footer-note">
-          Acest link este privat și rămâne activ permanent — îl poți salva sau trimite oricând.
+          Sfat pentru TikTok / iPhone: apasă <strong>Trimite cadoul pe WhatsApp</strong> sau copiază link-ul ca să îl ai salvat mereu.<br/>
+          Vrei o mică ajustare la versuri sau pronunție? <a id="btn-revision-wa" href="https://wa.me/40759653377" target="_blank" rel="noopener noreferrer" style="color: var(--accent); font-weight: 600;">Cere revizia gratuită pe WhatsApp →</a>
         </p>
       </div>
 

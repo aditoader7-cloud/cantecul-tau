@@ -17,6 +17,7 @@
   --gold-soft: rgba(201, 146, 59, 0.16);
 
   --border: #e6ddd0;
+  --border-strong: #cfc2b0;
   --border-dark: rgba(250, 246, 240, 0.14);
 
   --radius-sm: 10px;
@@ -439,24 +440,27 @@ a {
 .memory-ideas {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 10px;
+  gap: 8px;
+  margin-bottom: 12px;
 }
 
 .memory-idea-chip {
-  padding: 6px 11px;
+  min-height: 40px;
+  padding: 8px 13px;
   border-radius: 999px;
-  border: 1px dashed var(--border-strong);
+  border: 1.5px dashed var(--border-strong);
   background: var(--bg);
   color: var(--ink-muted);
   font-family: inherit;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
   transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
 }
 
-.memory-idea-chip:hover {
+.memory-idea-chip:hover,
+.memory-idea-chip.is-selected {
+  border-style: solid;
   border-color: var(--accent);
   color: var(--accent-hover);
   background: var(--accent-soft);
@@ -500,6 +504,8 @@ a {
 .studio-box {
   width: 100%;
   min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
   background: rgba(24, 19, 18, 0.94);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(250, 246, 240, 0.14);
@@ -514,7 +520,8 @@ a {
 .studio-box__head {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
+  min-width: 0;
 }
 
 .studio-box__thumb {
@@ -566,7 +573,10 @@ a {
 .studio-box__wave {
   display: flex;
   align-items: center;
-  gap: 3px;
+  gap: 2px;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
   height: 44px;
   padding-inline: 2px;
   cursor: pointer;
@@ -575,7 +585,8 @@ a {
 }
 
 .waveform__bar {
-  flex: 1;
+  flex: 1 1 0;
+  min-width: 0;
   background: rgba(250, 246, 240, 0.28);
   border-radius: 999px;
   pointer-events: none;
@@ -1388,18 +1399,22 @@ body.modal-open {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .live-summary__old {
   font-size: 13.5px;
   color: var(--ink-muted);
   text-decoration: line-through;
+  white-space: nowrap;
 }
 
 .live-summary__price {
   font-weight: 700;
   color: var(--accent);
   font-size: 18px;
+  white-space: nowrap;
 }
 
 .live-summary__badge {
@@ -1409,6 +1424,13 @@ body.modal-open {
   border-radius: 999px;
   background: var(--accent);
   color: #ffffff;
+  white-space: nowrap;
+}
+
+@media (max-width: 719px) {
+  .site-header__cta {
+    display: none;
+  }
 }
 
 .live-summary__title {

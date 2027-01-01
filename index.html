@@ -44,7 +44,7 @@
         <path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7L12 3z"/>
       </svg>
       <span id="seasonal-banner-text">
-        Ofertă de Anul Nou: reducere 70% · Livrare în 2–4 min · Expiră în
+        Ofertă specială (-70%): 39 lei în loc de 129 lei · Livrare automată 24/7 · Expiră în
       </span>
       <span class="countdown-pill" data-countdown>04:00:00</span>
     </div>
@@ -73,7 +73,7 @@
         <a href="#intrebari">Întrebări</a>
       </nav>
 
-      <a href="#comanda" class="btn btn--primary btn--sm">Creează melodia</a>
+      <a href="#comanda" class="btn btn--primary btn--sm site-header__cta">Creează melodia</a>
     </div>
   </header>
 
@@ -107,16 +107,16 @@
           <div class="hero-quick" aria-label="Alege rapid pentru cine creezi melodia">
             <span class="hero-quick__label">Pentru cine compui melodia? Apasă și începe:</span>
             <div class="hero-quick__chips">
-              <button type="button" class="hero-quick__chip" data-quick-relation="Partener / Parteneră" data-quick-occasion="Aniversare">Partener / Iubită</button>
-              <button type="button" class="hero-quick__chip" data-quick-relation="Mamă" data-quick-occasion="Zi de naștere">Mama</button>
-              <button type="button" class="hero-quick__chip" data-quick-relation="Bunic / Tată" data-quick-occasion="Zi de naștere">Bunic / Tată</button>
-              <button type="button" class="hero-quick__chip" data-quick-relation="Prieten / Prietenă" data-quick-occasion="Zi de naștere">Prietenă / Prieten</button>
+              <button type="button" class="hero-quick__chip" data-quick-relation="Partener / Parteneră">Partener / Iubită</button>
+              <button type="button" class="hero-quick__chip" data-quick-relation="Mamă">Mamă</button>
+              <button type="button" class="hero-quick__chip" data-quick-relation="Bunic / Tată">Bunic / Tată</button>
+              <button type="button" class="hero-quick__chip" data-quick-relation="Prieten / Prietenă">Prieten / Prietenă</button>
             </div>
           </div>
 
           <div class="hero__actions">
             <a href="#comanda" class="btn btn--primary btn--lg">
-              <span>Creează melodia</span>
+              <span>Creează melodia — <span data-price>39 lei</span></span>
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
@@ -427,7 +427,7 @@
               </div>
 
               <div class="field-group">
-                <label class="field-label">Pentru cine & ocazie</label>
+                <label class="field-label">Pentru cine este melodia?</label>
                 <div class="chip-grid" data-field="recipientRelation">
                   <button type="button" class="chip" data-value="Partener / Parteneră">Partener / Iubită</button>
                   <button type="button" class="chip" data-value="Mamă">Mamă</button>
@@ -466,11 +466,10 @@
                   Scrie 1–2 amintiri sau apasă pe ideile de mai jos:
                 </label>
                 <div class="memory-ideas" aria-label="Idei rapide de amintiri">
-                  <button type="button" class="memory-idea-chip" data-memory-idea="Zâmbetul care îmi face fiecare zi mai frumoasă">+ Zâmbetul care îmi face ziua</button>
-                  <button type="button" class="memory-idea-chip" data-memory-idea="Prima noastră vacanță împreună">+ Prima noastră vacanță</button>
-                  <button type="button" class="memory-idea-chip" data-memory-idea="Îți mulțumesc pentru tot sprijinul și iubirea ta">+ Îți mulțumesc pentru tot</button>
-                  <button type="button" class="memory-idea-chip" data-memory-idea="La mulți ani din suflet, să fii mereu sănătoasă și fericită">+ La mulți ani din suflet</button>
-                  <button type="button" class="memory-idea-chip" data-memory-idea="Oriunde aș fi, acasă este mereu lângă tine">+ Acasă e lângă tine</button>
+                  <button type="button" class="memory-idea-chip" aria-pressed="false" data-memory-idea="Zâmbetul care îmi face fiecare zi mai frumoasă">+ Zâmbetul care îmi face ziua</button>
+                  <button type="button" class="memory-idea-chip" aria-pressed="false" data-memory-idea="Prima noastră vacanță împreună">+ Prima noastră vacanță</button>
+                  <button type="button" class="memory-idea-chip" aria-pressed="false" data-memory-idea="Îți mulțumesc pentru tot sprijinul și iubirea ta">+ Îți mulțumesc pentru tot</button>
+                  <button type="button" class="memory-idea-chip" aria-pressed="false" data-memory-idea="La mulți ani din suflet, să fii mereu sănătoasă și fericită">+ La mulți ani din suflet</button>
                 </div>
                 <textarea
                   id="story-memories"
@@ -480,17 +479,6 @@
                   placeholder="ex.: Ne-am cunoscut la mare, adoră cafeaua dimineața, vreau să-i spun că o iubesc enorm..."
                   required
                 ></textarea>
-              </div>
-
-              <div class="urgency-strip" role="status">
-                <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <circle cx="12" cy="12" r="9"/>
-                  <path d="M12 7v5l3 2" stroke-linecap="round"/>
-                </svg>
-                <span>
-                  <strong>Ofertă limitată (-70%)!</strong> Reducerea expiră în
-                  <strong class="urgency-strip__time" data-countdown>04:00:00</strong> — apoi revine la <span data-old-price>129 lei</span>!
-                </span>
               </div>
 
               <div class="live-summary" id="live-summary">
@@ -514,7 +502,7 @@
                     name="phone"
                     type="tel"
                     class="input"
-                    placeholder="ex.: 07xx xxx xxx"
+                    placeholder="ex.: 07xx xxx xxx (sau +44 / +49)"
                     autocomplete="tel"
                     required
                   />
@@ -568,11 +556,11 @@
               <div class="checkout-panel__price-row">
                 <div>
                   <strong>Melodie personalizată completă (MP3 + Versuri)</strong>
-                  <span>Plată unică · Livrare în <span data-delivery>2–4 minute</span> (09:00–23:00; comenzile de noapte dimineața la prima oră) · 1 revizie gratuită</span>
+                  <span>Plată unică · Generare automată 24/7 în 1–2 minute · 1 ajustare gratuită inclusă</span>
                 </div>
                 <div class="checkout-panel__prices">
                   <span class="checkout-panel__old" data-old-price>129 lei</span>
-                  <span class="checkout-panel__amount" data-price>59 lei</span>
+                  <span class="checkout-panel__amount" data-price>39 lei</span>
                 </div>
               </div>
 
@@ -586,7 +574,7 @@
                     <rect x="2" y="5" width="20" height="14" rx="2"/>
                     <path d="M2 10h20"/>
                   </svg>
-                  <span>Blochează oferta și plătește — <span data-price>59 lei</span></span>
+                  <span>Blochează oferta și plătește — <span data-price>39 lei</span></span>
                 </a>
 
                 <a
@@ -726,7 +714,7 @@
             </summary>
             <div class="faq-row__body">
               <p>
-                În cadrul ofertei active plătești o singură dată <strong data-price>59 lei</strong> (redus de la <span data-old-price>129 lei</span>). Prețul include melodia completă de 2–3 minute în format MP3 HD, versurile personalizate cu numele și amintirile voastre, livrarea rapidă în <span data-delivery>2–4 minute</span> și 1 ajustare gratuită. Nu există abonament și nu se mai retrage niciun leu ulterior.
+                În cadrul ofertei active plătești o singură dată <strong data-price>39 lei</strong> (redus de la <span data-old-price>129 lei</span>). Prețul include melodia completă de 2–3 minute în format MP3 HD, versurile personalizate cu numele și amintirile voastre, generarea automată 24/7 în 1–2 minute și 1 ajustare gratuită. Nu există abonament și nu se mai retrage niciun leu ulterior.
               </p>
             </div>
           </details>
@@ -738,7 +726,7 @@
             </summary>
             <div class="faq-row__body">
               <p>
-                Este strict <strong>plată unică</strong> (<span data-price>59 lei</span>). Nu îți activăm niciun abonament lunar și nu îți vom încasa niciodată bani automat în lunile următoare.
+                Este strict <strong>plată unică</strong> (<span data-price>39 lei</span>). Nu îți activăm niciun abonament lunar și nu îți vom încasa niciodată bani automat în lunile următoare.
               </p>
             </div>
           </details>
@@ -762,7 +750,7 @@
             </summary>
             <div class="faq-row__body">
               <p>
-                Livrăm rapid, în <span data-delivery>2–4 minute</span> de la confirmarea comenzii, în intervalul <strong>09:00–23:00</strong>, direct pe WhatsApp (și opțional pe email). Comenzile plasate pe timpul nopții sunt livrate cu prioritate dimineața, la prima oră.
+                Melodia se generează <strong>automat 24/7, în 1–2 minute</strong> de la confirmarea plății, direct pe pagina ta privată de cadou (cu player, descărcare MP3 și buton de trimitere pe WhatsApp). Pentru ajustări umane pe WhatsApp răspundem zilnic între 09:00 și 23:00.
               </p>
             </div>
           </details>
@@ -823,10 +811,10 @@
         <div class="cta-card">
           <div class="cta-card__copy">
             <div class="cta-card__timer">
-              <span class="pill pill--gold">Ofertă activă · 59 lei (redus de la 129 lei)</span>
+              <span class="pill pill--gold">Ofertă activă · <span data-price>39 lei</span> (redus de la <span data-old-price>129 lei</span>)</span>
             </div>
             <h2>Fă-i un cadou pe care îl va asculta și peste ani.</h2>
-            <p>Completezi povestea voastră în 2 minute și primești melodia completă pe WhatsApp în <span data-delivery>2–4 minute</span> (09:00–23:00).</p>
+            <p>Completezi povestea voastră în 2 pași rapizi și primești melodia completă automat 24/7 în 1–2 minute.</p>
           </div>
           <div class="cta-card__action">
             <a href="#comanda" class="btn btn--primary btn--lg">

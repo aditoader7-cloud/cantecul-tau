@@ -616,10 +616,8 @@
     }
     if (tagsEl) {
       const tags = [
-        orderState.occasion,
         orderState.recipientRelation,
         orderState.genre,
-        orderState.mood,
         orderState.voice,
       ].filter(Boolean);
       tagsEl.innerHTML = tags.map((t) => `<span class="summary-tag">${t}</span>`).join("");
@@ -674,17 +672,28 @@
     return true;
   }
 
-  // Idei rapide 1-tap pentru amintiri (Pasul 2)
+  // Idei rapide 1-tap pentru amintiri (Pasul 2 — toggle on/off fără duplicate și fără să ridice tastatura)
   document.querySelectorAll("[data-memory-idea]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const idea = btn.getAttribute("data-memory-idea") || "";
       const ta = document.getElementById("story-memories");
       if (!ta || !idea) return;
-      const cur = ta.value.trim();
-      ta.value = cur ? `${cur}. ${idea}` : idea;
+      const isSelected = btn.classList.toggle("is-selected");
+      btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
+      let cur = ta.value.trim();
+      if (isSelected) {
+        if (!cur.includes(idea)) {
+          ta.value = cur ? `${cur}. ${idea}` : idea;
+        }
+      } else {
+        ta.value = cur
+          .replace(`. ${idea}`, "")
+          .replace(`${idea}. `, "")
+          .replace(idea, "")
+          .trim();
+      }
       hideError();
       saveDraft();
-      ta.focus();
     });
   });
 
@@ -821,7 +830,7 @@
     if (codeEl) codeEl.textContent = `Cod comandă: #${orderCode}`;
     if (titleEl) titleEl.textContent = `O melodie pentru ${orderState.recipientName}`;
     if (metaEl) {
-      metaEl.textContent = `${orderState.occasion} · ${orderState.genre} · ${orderState.mood} · ${orderState.voice}`;
+      metaEl.textContent = `${orderState.recipientRelation} · ${orderState.genre} · ${orderState.voice}`;
     }
     if (stripeBtn) stripeBtn.href = buildStripeUrl(orderCode);
     if (waBtn) waBtn.href = buildWhatsAppUrl(orderCode);
@@ -869,23 +878,21 @@
     });
   });
 
-  // 1-tap quick-start chips din Hero (pre-selectează destinatarul și deschide instant formularul)
+  // 1-tap quick-start chips din Hero (resetează curat la Pasul 1 și pre-selectează destinatarul)
   document.querySelectorAll("[data-quick-relation]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const rel = btn.getAttribute("data-quick-relation");
-      const occ = btn.getAttribute("data-quick-occasion");
       if (rel) {
         orderState.recipientRelation = rel;
         document.querySelectorAll('[data-field="recipientRelation"] .chip').forEach((c) => {
-          c.classList.toggle("is-selected", c.dataset.value === rel);
+          const match = c.dataset.value === rel;
+          c.classList.toggle("is-selected", match);
+          c.setAttribute("aria-pressed", match ? "true" : "false");
         });
       }
-      if (occ) {
-        orderState.occasion = occ;
-        document.querySelectorAll('[data-field="occasion"] .chip').forEach((c) => {
-          c.classList.toggle("is-selected", c.dataset.value === occ);
-        });
-      }
+      if (checkoutPanel) checkoutPanel.hidden = true;
+      if (form) form.hidden = false;
+      goToStep(1);
       saveDraft();
       openOrderModal();
       setTimeout(() => {
