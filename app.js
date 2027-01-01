@@ -503,7 +503,7 @@
   const orderState = {
     recipientRelation: "Partener / Parteneră",
     recipientName: "",
-    occasion: "Revelion 2027",
+    occasion: "Aniversare",
     genre: "Pop",
     mood: "Emoționantă",
     voice: "Voce feminină",
@@ -765,11 +765,14 @@
 
     // 1. Încearcă fluxul 100% automat (/api/create-checkout -> Stripe -> /melodie.html)
     try {
-      const autoRes = await fetch("/api/create-checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(orderState),
-      });
+      const [autoRes] = await Promise.all([
+        fetch("/api/create-checkout", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(orderState),
+        }),
+        new Promise((r) => setTimeout(r, 200)),
+      ]);
       if (autoRes.ok) {
         const autoData = await autoRes.json();
         if (autoData && autoData.url) {
@@ -849,6 +852,32 @@
     link.addEventListener("click", (e) => {
       e.preventDefault();
       openOrderModal();
+    });
+  });
+
+  // 1-tap quick-start chips din Hero (pre-selectează destinatarul și deschide instant formularul)
+  document.querySelectorAll("[data-quick-relation]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const rel = btn.getAttribute("data-quick-relation");
+      const occ = btn.getAttribute("data-quick-occasion");
+      if (rel) {
+        orderState.recipientRelation = rel;
+        document.querySelectorAll('[data-field="recipientRelation"] .chip').forEach((c) => {
+          c.classList.toggle("is-selected", c.dataset.value === rel);
+        });
+      }
+      if (occ) {
+        orderState.occasion = occ;
+        document.querySelectorAll('[data-field="occasion"] .chip').forEach((c) => {
+          c.classList.toggle("is-selected", c.dataset.value === occ);
+        });
+      }
+      saveDraft();
+      openOrderModal();
+      setTimeout(() => {
+        const nameInput = document.getElementById("recipient-name");
+        if (nameInput) nameInput.focus();
+      }, 120);
     });
   });
 

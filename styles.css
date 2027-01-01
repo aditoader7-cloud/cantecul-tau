@@ -388,10 +388,52 @@ a {
 }
 
 .hero__lead {
-  font-size: 17px;
+  font-size: 16.5px;
   color: var(--ink-muted);
   max-width: 56ch;
-  margin-bottom: 26px;
+  margin-bottom: 20px;
+}
+
+.hero-quick {
+  margin-bottom: 20px;
+}
+
+.hero-quick__label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.hero-quick__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hero-quick__chip {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+.hero-quick__chip:hover,
+.hero-quick__chip:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+  transform: translateY(-1px);
 }
 
 .hero__actions {

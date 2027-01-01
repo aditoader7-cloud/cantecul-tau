@@ -19,7 +19,7 @@ window.SITE_CONFIG = {
   // Banner sezonier de sus (pune showSeasonalBanner: false când vrei să-l ascunzi)
   showSeasonalBanner: true,
   seasonalBannerText:
-    "Ofertă Revelion: de la 129 lei la 59 lei · Livrare în 2–4 min · Expiră în",
+    "Ofertă de Anul Nou: reducere 54% · Livrare în 2–4 min · Expiră în",
 
   // 1. STRIPE PAYMENT LINK
   // Creează un Payment Link în Stripe Dashboard (ex: https://buy.stripe.com/xxxxxxxx)
